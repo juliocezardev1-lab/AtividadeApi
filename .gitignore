@@ -1,0 +1,9 @@
+# Dependências e dados locais
+node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.p12
+build/
