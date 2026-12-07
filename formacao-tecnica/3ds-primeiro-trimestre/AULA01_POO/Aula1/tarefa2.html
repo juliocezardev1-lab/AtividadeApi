@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 2</title>
+    <script>
+        /* ===== TAREFA 2: CALCULADORA DE ÁREA =====
+         * 
+         * DESAFIO: Criar uma classe com um método que calcula
+         * a área de um retângulo (altura × largura).
+         * 
+         * Fórmula: Área = base × altura
+         * 
+         * Conceitos usados:
+         * ✅ Classe (para organizar código)
+         * ✅ Método com parâmetros (recebe dados)
+         * ✅ Return (retorna o resultado)
+         */
+
+        // === SOLUÇÃO ===
+        class Retangulo {
+            // Método que calcula a área
+            // a = largura / base
+            // b = altura
+            area(a, b) {
+                // Multiplica os dois valores
+                return (a * b);
+                // Resultado: um número (a área)
+            }
+        }
+
+        // Criando um objeto da classe
+        const calc = new Retangulo();
+
+        // Testando: retângulo de 5 × 10 = 50
+        console.log(calc.area(5, 10));
+
+        // Mais exemplos:
+        // console.log(calc.area(20, 30)); // 600
+        // console.log(calc.area(100, 50)); // 5000
+    </script>
+</head>
+
+<body>
+    <h1>📖 Tarefa 2: Calculadora de Área</h1>
+    <p><strong>Objetivo:</strong> Calcular a área de um retângulo</p>
+    <p>Fórmula: <strong>Área = base × altura</strong></p>
+    <p>Abra o Console (F12) para ver o resultado: 50</p>
+</body>
+
+</html>

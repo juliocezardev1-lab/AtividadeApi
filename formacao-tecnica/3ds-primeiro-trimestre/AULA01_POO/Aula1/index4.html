@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classe com construtor</title>
+    <script>
+        /* ===== LIÇÃO 4: CONSTRUCTOR (O CONSTRUTOR) =====
+         * 
+         * O constructor é o "zelador" da classe.
+         * Quando você cria um novo objeto com "new", o constructor
+         * é executado AUTOMATICAMENTE para preparar o objeto.
+         */
+
+        class Animal {
+            // Constructor recebe parâmetro "nome"
+            constructor(nome) {
+                // this.nome = o atributo "nome" do objeto
+                // nome = o valor que você passou como parâmetro
+                this.nome = nome;
+            }
+
+            // Método que usa o nome guardado
+            emitirSom() {
+                console.log(`${this.nome} faz um som.`);
+                // Exemplo: "Rex faz um som."
+            }
+        }
+
+        // === CRIANDO OBJETOS A PARTIR DA CLASSE ===
+        // Você passa "Rex" para o constructor
+        const cachorro = new Animal("Rex");
+
+        // Agora o objeto tem:
+        // - cachorro.nome = "Rex"
+        // - cachorro.emitirSom() = função
+
+        cachorro.emitirSom(); // Resultado: "Rex faz um som"
+
+        // Vantagem: Você pode criar QUANTOS ANIMAIS QUISER!
+        const gato = new Animal("Miazinho");
+        gato.emitirSom();  // "Miazinho faz um som."
+    </script>
+</head>
+
+<body>
+    <h1>📖 Lição 4: Constructor da Classe</h1>
+    <p><strong>Abra o Console (F12) para ver o resultado!</strong></p>
+    <p>Pressione F12 → Aba "Console" para ver os nomes dos animais</p>
+</body>
+
+</html>

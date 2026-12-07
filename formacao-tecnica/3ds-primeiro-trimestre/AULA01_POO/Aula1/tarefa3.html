@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 3</title>
+    <script>
+        /* ===== TAREFA 3: MÚLTIPLOS MÉTODOS =====
+         * 
+         * DESAFIO: Uma classe com VÁRIOS métodos
+         * (não é só cálculo, é organização!)
+         * 
+         * Nesta tarefa você aprende:
+         * ✅ Uma classe pode ter MUITOS métodos
+         * ✅ Cada método faz UMA coisa
+         * ✅ Todos trabalham juntos
+         */
+
+        // === SOLUÇÃO ===
+        class Calculadora {
+            // Método 1: SOMAR
+            somar(a, b) {
+                return (a + b);
+                // Exemplo: somar(10, 5) = 15
+            }
+
+            // Método 2: SUBTRAIR
+            // Nota: Agora temos DOIS métodos na mesma classe!
+            subtrair(a, b) {
+                return (a - b);
+                // Exemplo: subtrair(15, 5) = 10
+            }
+        }
+
+        // Criando um objeto
+        const calc = new Calculadora();
+
+        // Usando o primeiro método
+        console.log(calc.somar(10, 5));      // Resultado: 15
+
+        // Usando o segundo método
+        console.log(calc.subtrair(15, 5));   // Resultado: 10
+
+        /* ===== PADRÃO IMPORTANTE =====
+         * 
+         * Uma classe deve ter um PROPÓSITO claro
+         * Uma Calculadora faz operações matemáticas
+         * Cada método faz UMA operação
+         */
+    </script>
+</head>
+
+<body>
+    <h1>📖 Tarefa 3: Calculadora com Múltiplos Métodos</h1>
+    <p><strong>Objetivo:</strong> Criar uma classe com vários métodos</p>
+    <p>Abra o Console (F12) para ver: 15 e 10</p>
+</body>
+
+</html>

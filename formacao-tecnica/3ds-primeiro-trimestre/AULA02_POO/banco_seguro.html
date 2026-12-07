@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Bancário - SEGURO</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 30px;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d9534f;
+            margin-top: 0;
+        }
+
+        .saldo-box {
+            background: #fff5f5;
+            border: 2px dashed #d9534f;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .valor {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            display: block;
+        }
+
+        .btn-hack {
+            background: #d9534f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-hack:hover {
+            background: #c9302c;
+        }
+
+        .log {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Banco Seguro ✅</h1>
+        <p>Cliente: <strong id="nomeTela">João Silva</strong></p>
+
+        <div class="saldo-box">
+            <span>Saldo Atual:</span>
+            <span class="valor" id="saldoTela">R$ 100.00</span>
+        </div>
+
+        <button class="btn-hack" onclick="sincronizar()">Sincronizar com o Objeto</button>
+
+        <div id="feedback" style="color: #d9534f; margin-top: 10px; font-weight: bold;"></div>
+
+        <p class="log">Tente hackear! (Spoiler: você não consegue 🔒)</p>
+    </div>
+
+    <script>
+        /* ===== LIÇÃO 2: PROTEÇÃO COM ENCAPSULAMENTO =====
+         * 
+         * ENCAPSULAMENTO = Proteger dados importantes
+         * 
+         * 3 ferramentas:
+         * 1️⃣  '#' = Faz a propriedade ser PRIVADA
+         * 2️⃣  'get' = VISOR: permite ver com segurança
+         * 3️⃣  'set' = PORTEIRO: valida antes de aceitar
+         */
+
+        // === CLASSE COM PROTEÇÃO ===
+        class ContaBancaria {
+            // === 1. A TRANCA (#) ===
+            // '#saldo' é PRIVADO
+            // Ninguém de fora consegue acessar diretamente!
+            #saldo = 0;
+
+            constructor(cliente, saldoInicial) {
+                this.cliente = cliente;
+                // Armazenamos o saldo na propriedade privada
+                this.#saldo = saldoInicial;
+            }
+
+            // === 2. O VISOR (GET) ===
+            // get = permissão de LEITURA
+            // Você pode VER o saldo, mas não pode mexer nele
+            get saldo() {
+                return this.#saldo;
+            }
+
+            // === 3. O PORTEIRO (SET) ===
+            // set = permissão de ESCRITA COM VALIDAÇÃO
+            // Antes de mudar o saldo, o porteiro verifica:
+            set saldo(novoValor) {
+                // VALIDAÇÃO: O novo valor é um NÚMERO?
+                if (typeof novoValor === "number" && novoValor > 0) {
+                    // ✅ É válido! Deixa passar
+                    this.#saldo = novoValor;
+                    document.getElementById('feedback').innerText = "";
+                    console.log(`✅ Sucesso: saldo alterado para R$ ${novoValor}`);
+                }
+                else {
+                    // ❌ É inválido! Bloqueia
+                    document.getElementById('feedback').innerText = "❌ Erro: valor inválido detectado";
+                    console.error("⛔ Tentativa bloqueada pelo encapsulamento");
+                }
+            }
+        }
+
+        // Criamos o objeto na memória
+        const contaJoao = new ContaBancaria("João Silva", 100.00);
+
+        // FUNÇÃO QUE ATUALIZA O DOM (A TELA)
+        function sincronizar() {
+            // Pegamos o elemento da tela
+            const elementoSaldo = document.getElementById('saldoTela');
+
+            // IMPORTANTE: Usamos o GET para acessar!
+            // contaJoao.saldo ← isso ativa o GET automaticamente
+            elementoSaldo.innerText = "R$ " + contaJoao.saldo.toFixed(2);
+
+            console.log("DOM atualizado! O valor no objeto agora é: R$ " + contaJoao.saldo);
+        }
+
+        // Instruções no console
+        console.log("=== 🔒 TESTE COM PROTEÇÃO 🔒 ===");
+        console.log("");
+        console.log("TENTE HACKEAR (não vai funcionar!):");
+        console.log("1. contaJoao.saldo = -500");
+        console.log("   → O porteiro bloqueia valores negativos");
+        console.log("");
+        console.log("2. contaJoao.saldo = 'HACKEADO'");
+        console.log("   → O porteiro bloqueia textos");
+        console.log("");
+        console.log("3. contaJoao.#saldo = 5000");
+        console.log("   → ERRO! Você não consegue acessar propriedades privadas");
+        console.log("");
+        console.log("FUNCIONAM:");
+        console.log("✅ contaJoao.saldo = 5000");
+        console.log("✅ console.log(contaJoao.saldo)");
+    </script>
+</body>
+
+</html>

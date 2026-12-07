@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 5 - Cofre com Histórico</title>
+    <script>
+        /* ===== TAREFA 5: COFRE COM REGISTRO DE HISTÓRICO =====
+         * 
+         * DESAFIO: Um cofre que registra TUDO que acontece
+         * 
+         * Novos conceitos:
+         * ✅ Array como propriedade privada (#historico)
+         * ✅ Array.push() = adicionar item no final
+         * ✅ forEach() = executar código para cada item
+         * ✅ isNaN() = validar se é número válido
+         */
+
+        // === CLASSE COFRE ===
+        class Cofre {
+            // Propriedades privadas
+            #saldo = 0;
+            // Um array para guardar o histórico
+            #historico = [];
+
+            constructor(saldoInicial = 0) {
+                // Usa o SET para validar na criação
+                this.saldo = saldoInicial;
+            }
+
+            // GET: permite LER o saldo
+            get saldo() {
+                return this.#saldo;
+            }
+
+            // SET: valida e registra no histórico
+            set saldo(valor) {
+                // VALIDAÇÃO 1: É um número?
+                // VALIDAÇÃO 2: Não é NaN? (Not a Number)
+                if (typeof valor !== "number" || isNaN(valor)) {
+                    console.error("❌ O saldo deve ser um número válido.");
+                    return; // STOP!
+                }
+
+                // ✅ Aceitou! Muda o saldo
+                this.#saldo = valor;
+
+                // IMPORTANTE: Registra no histórico
+                // push() = adiciona ao final do array
+                this.#historico.push(`Saldo alterado para ${valor}`);
+            }
+
+            // Método para ver o histórico completo
+            extrato() {
+                console.log("--- 📋 Extrato do Cofre ---");
+
+                // forEach = "para cada item do array"
+                // (msg, idx) = msg é o item, idx é a posição (0, 1, 2...)
+                this.#historico.forEach((msg, idx) => {
+                    // idx + 1 para começar do 1 em vez de 0
+                    console.log(`${idx + 1}: ${msg}`);
+                });
+            }
+        }
+
+        // === TESTANDO ===
+        const cofre = new Cofre(500);
+        // Resultado: Histórico: ["Saldo alterado para 500"]
+
+        cofre.saldo = 750;
+        // Resultado: Histórico agora tem 2 itens
+
+        cofre.saldo = 1200;
+        // Resultado: Histórico agora tem 3 itens
+
+        // Tentativa inválida
+        cofre.saldo = "abc";
+        // Resultado: Erro e histórico não muda
+
+        // Ver o histórico completo
+        cofre.extrato();
+        // Resultado:
+        // --- Extrato do Cofre ---
+        // 1: Saldo alterado para 500
+        // 2: Saldo alterado para 750
+        // 3: Saldo alterado para 1200
+
+        /* ===== POR QUÊ O HISTÓRICO É ÚTIL? =====
+         * 
+         * Auditoria: Saber QUEM mudou O QUÊ e QUANDO
+         * Segurança: Detectar atividades suspeitas
+         * Conformidade: Atender leis de rastreamento
+         * 
+         * Em sistemas reais, isso é CRÍTICO! 🔒
+         */
+    </script>
+</head>
+
+<body>
+    <h1>📖 Tarefa 5: Cofre com Histórico</h1>
+    <p><strong>Objetivo:</strong> Criar um cofre que registra tudo</p>
+    <p>Abra o Console (F12) para ver o extrato</p>
+    <p><strong>Lição:</strong> Histórico é parte essencial de segurança!</p>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 1 - Termômetro</title>
+    <script>
+        /* ===== TAREFA 1: TERMÔMETRO COM VALIDAÇÃO =====
+         * 
+         * DESAFIO: Criar um termômetro que só aceita NÚMEROS
+         * 
+         * Novos conceitos:
+         * ✅ Propriedade privada (#temperatura)
+         * ✅ Validação com typeof
+         * ✅ console.warn() = aviso (não é erro, mas é um alerta)
+         */
+        
+        // === CLASSE TERMÔMETRO ===
+        class Termometro {
+            // Propriedade privada
+            #temperatura = 0;
+            
+            constructor(temperaturaAtual){
+                // Usamos o SET para validar já na criação
+                this.temperatura = temperaturaAtual;
+            }
+            
+            // GET: permite LER a temperatura
+            get temperatura(){
+                return this.#temperatura;
+            }
+            
+            // SET: permite ESCREVER com validação
+            set temperatura(novaTemperatura){
+                // VALIDAÇÃO: É um NÚMERO mesmo?
+                if(typeof novaTemperatura !== "number"){
+                    // console.warn = Aviso (amarelo)
+                    console.warn('Valor não numérico, ignorado: ', novaTemperatura);
+                    return; // STOP! Não continua
+                }
+                
+                // ✅ É um número! Aceita
+                this.#temperatura = novaTemperatura;
+                
+                // Feedback amigável
+                console.log(`Está fazendo ${novaTemperatura} graus em sua região`);
+            }
+        }
+
+        // === TESTANDO ===
+        const Parana = new Termometro(22);
+        // Resultado: "Está fazendo 22 graus em sua região"
+        
+        // Tentativa 1: Texto (não vai aceitar)
+        Parana.temperatura = 'trinta';
+        // Resultado: Aviso no console
+        
+        // Tentativa 2: Número (vai aceitar)
+        Parana.temperatura = 30;
+        // Resultado: "Está fazendo 30 graus em sua região"
+        
+        // === MAIS EXEMPLOS ===
+        // console.log(Parana.temperatura); // 30
+        // Parana.temperatura = true;  // Aviso: true é um boolean, não number
+        // Parana.temperatura = null;  // Aviso: null não é number
+    </script>
+</head>
+<body>
+    <h1>📖 Tarefa 1: Termômetro</h1>
+    <p><strong>Objetivo:</strong> Criar um termômetro que só aceita números</p>
+    <p>Abra o Console (F12) para ver os avisos e mensagens</p>
+    <p><strong>Lição:</strong> typeof é essencial para validar dados!</p>
+</body>
+</html>

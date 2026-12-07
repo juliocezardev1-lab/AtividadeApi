@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testes - Tudo Junto</title>
+    <script>
+        /* ===== TESTE COMPLETO: JUNTANDO TUDO =====
+         * 
+         * Agora vamos usar TUDO que aprendemos:
+         * ✅ Classes
+         * ✅ Constructor
+         * ✅ Propriedades
+         * ✅ Métodos
+         * ✅ Arrays
+         * ✅ This
+         */
+        
+        // === CLASSE ALUNO ===
+        class Aluno {
+            // === CONSTRUCTOR: Recebe dados quando o objeto é criado ===
+            constructor(nome, idade, tamanhoDaPica){
+                // this = "este objeto que está sendo criado"
+                // "this.nome" = propriedade NOME deste objeto
+                // "nome" = o valor que você passou no parâmetro
+                // A ORDEM DOS PARÂMETROS IMPORTA!
+                this.nome = nome;           // 1º parâmetro
+                this.idade = idade;         // 2º parâmetro
+                this.tamanhoDaPica = tamanhoDaPica; // 3º parâmetro
+            }
+            
+            // === MÉTODO: Ação que o aluno pode fazer ===
+            identidade(){
+                console.log(`${this.nome} Olá!`);
+                // Usa "this.nome" para acessar o nome guardado no constructor
+            }
+        }
+        
+        // === CRIANDO DOIS OBJETOS ALUNO ===
+        // Primeiro aluno
+        let aluno1 = new Aluno('Roberto', 34, "15cm");
+        // Constructor recebe:
+        // - nome = 'Roberto'
+        // - idade = 34
+        // - tamanhoDaPica = "15cm"
+        
+        // Segundo aluno
+        let aluno2 = new Aluno('Pedrão', 25, "50cm");
+        // Constructor recebe:
+        // - nome = 'Pedrão'
+        // - idade = 25
+        // - tamanhoDaPica = "50cm"
+        
+        // === TESTANDO OS MÉTODOS ===
+        // aluno1.identidade();  // Roberto Olá!
+        // aluno2.identidade();  // Pedrão Olá!
+        
+        // === ACESSANDO AS PROPRIEDADES ===
+        // console.log(aluno1.nome);            // Roberto
+        // console.log(aluno2.idade);           // 25
+        // console.log(aluno1.tamanhoDaPica);   // 15cm
+        
+        /* ===== CONCEITOS IMPORTANTES =====
+         * 
+         * 1. Constructor é AUTOMÁTICO
+         *    - Quando você escreve "new Aluno(...)",
+         *    - o constructor é executado sozinho
+         * 
+         * 2. "this" significa "deste objeto"
+         *    - this.nome = o nome DESTE aluno
+         *    - Cada objeto tem seu próprio nome
+         * 
+         * 3. Parâmetros e propriedades
+         *    - Os parâmetros PRECISAM estar na mesma ordem!
+         *    - Se mudar a ordem, os dados trocam de lugar
+         */
+    </script>
+</head>
+<body>
+    <h1>📖 Teste: Tudo Junto</h1>
+    <p><strong>Objetivo:</strong> Revisar todos os conceitos aprendidos</p>
+    <p>Abra o Console (F12) e descomente as linhas para testar!</p>
+    <p>Ou digite no console:</p>
+    <ul>
+        <li>aluno1.identidade()</li>
+        <li>aluno2.identidade()</li>
+        <li>console.log(aluno1)</li>
+        <li>console.log(aluno2)</li>
+    </ul>
+</body>
+</html>

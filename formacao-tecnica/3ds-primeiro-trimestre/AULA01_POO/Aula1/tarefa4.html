@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 4</title>
+    <script>
+        /* ===== TAREFA 4: TRABALHANDO COM ARRAYS (LISTAS) =====
+         * 
+         * DESAFIO: Criar MUITOS objetos de uma classe
+         * e fazer algo com todos eles ao mesmo tempo
+         * 
+         * Novos conceitos:
+         * ✅ Array [] = lista de coisas
+         * ✅ forEach() = "para cada" item da lista
+         */
+
+        // === CLASSE ===
+        class Carro {
+            constructor(cor, modelo, ano) {
+                this.ano = ano;
+                this.modelo = modelo;
+                this.cor = cor;
+            }
+        }
+
+        // === CRIANDO UM ARRAY (LISTA) DE CARROS ===
+        // [] = array / lista
+        // Dentro dela temos 3 carros diferentes
+        const carros = [
+            new Carro("branco", "Gol", 2020),
+            new Carro("preto", "Civic", 2021),
+            new Carro("vermelho", "Ferrari", 2022)
+        ];
+
+        // === MÉTODO forEach: "Para cada" carro na lista ===
+        // forEach(carro => { }) significa:
+        // "Para cada carro na lista, execute este código"
+        carros.forEach(carro => {
+            // Dentro dessa função, "carro" é UM carro de cada vez
+            console.log(carro.modelo);
+            // Resultado:
+            // Gol
+            // Civic
+            // Ferrari
+        });
+
+        // === OUTRO EXEMPLO ===
+        console.log("--- Carros com ano ---");
+        carros.forEach(carro => {
+            console.log(`${carro.modelo} - ${carro.ano}`);
+            // Gol - 2020
+            // Civic - 2021
+            // Ferrari - 2022
+        });
+    </script>
+</head>
+
+<body>
+    <h1>📖 Tarefa 4: Listas de Objetos</h1>
+    <p><strong>Objetivo:</strong> Trabalhar com múltiplos objetos usando arrays</p>
+    <p>Abra o Console (F12) para ver a lista de carros</p>
+</body>
+
+</html>

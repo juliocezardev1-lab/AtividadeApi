@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 5</title>
+    <script>
+        /* ===== TAREFA 5: USANDO Math (MATEMÁTICA) =====
+         * 
+         * DESAFIO: Calcular a área de um círculo
+         * 
+         * Fórmula: Área = π × r²
+         * (pi vezes raio ao quadrado)
+         * 
+         * Novos conceitos:
+         * ✅ Math.PI = constante PI (3.14159...)
+         * ✅ this.raio * this.raio = raio elevado ao quadrado (²)
+         * ✅ Constructor guardando dados para usar depois
+         */
+
+        // === CLASSE CÍRCULO ===
+        class Circulo {
+            // Constructor recebe o RAIO do círculo
+            constructor(raio) {
+                // Guardamos o raio para usar depois no método
+                this.raio = raio;
+            }
+
+            // Método que calcula a ÁREA
+            calcularArea() {
+                // Math.PI = 3.14159... (valor de PI em JavaScript)
+                // this.raio * this.raio = raio ²  (elevar ao quadrado)
+                return Math.PI * this.raio * this.raio;
+                // Fórmula completa: π × r²
+            }
+        }
+
+        // === CRIANDO UM CÍRCULO COM RAIO 5 ===
+        const circulo = new Circulo(5);
+        // O constructor guarda: this.raio = 5
+
+        // === CALCULANDO A ÁREA ===
+        // Math.PI × 5 × 5 = 78.539...
+        console.log(`Área do círculo: ${circulo.calcularArea()}`);
+
+        // === MAIS EXEMPLOS ===
+        const circulo2 = new Circulo(10);
+        console.log(`Círculo com raio 10: ${circulo2.calcularArea()}`);
+
+        const circulo3 = new Circulo(3);
+        console.log(`Círculo com raio 3: ${circulo3.calcularArea()}`);
+
+        /* ===== O QUE VOCÊ APRENDEU =====
+         * ✅ Math.PI é uma constante do JavaScript
+         * ✅ Você pode fazer contas com as propriedades (this.raio)
+         * ✅ O método guarda dados no constructor e usa depois
+         */
+    </script>
+</head>
+
+<body>
+    <h1>📖 Tarefa 5: Cálculo de Área de Círculo</h1>
+    <p><strong>Objetivo:</strong> Calcular a área usando a fórmula π × r²</p>
+    <p>Abra o Console (F12) para ver os resultados</p>
+    <p><strong>Dica:</strong> O resultado será um número com muitas casas decimais</p>
+</body>
+
+</html>

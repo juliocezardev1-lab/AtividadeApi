@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objeto Literal</title>
+    <script>
+        /* ===== LIÇÃO 3: OBJETO LITERAL (FORMA RÁPIDA) =====
+         * 
+         * Quando você não vai criar MUITOS objetos iguais,
+         * pode criar um objeto DIRETO, sem usar classe.
+         * 
+         * Isso é mais rápido para casos simples!
+         */
+
+        // === CRIANDO UM OBJETO LITERAL ===
+        const pessoa = {
+            // Propriedades (características)
+            nome: "Maria",
+            idade: 25,
+
+            // Método (ação que a pessoa pode fazer)
+            // Sintaxe mais moderna: cumprimentar() { }
+            cumprimentar() {
+                // this.nome = "Maria" (neste caso)
+                console.log(`Olá eu sou ${this.nome}!`);
+            }
+        };
+
+        // === CHAMANDO O MÉTODO ===
+        pessoa.cumprimentar(); // Resultado: "Olá eu sou Maria!"
+
+        /* ===== QUANDO USAR CADA UM? =====
+         * 
+         * Use CLASSE quando:
+         * - Vai criar MUITOS objetos iguais
+         * - Precisa de organização
+         * 
+         * Use OBJETO LITERAL quando:
+         * - Precisa de apenas 1 ou 2 objetos
+         * - Quer algo rápido e simples
+         */
+    </script>
+</head>
+
+<body>
+    <h1>📖 Lição 3: Objeto Literal</h1>
+    <p><strong>Abra o Console (F12) para ver o resultado!</strong></p>
+    <p>Este arquivo já executa automaticamente quando carrega!</p>
+    <p>Pressione F12 → Aba "Console" para ver a mensagem</p>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 3 - Usuário com Senha</title>
+    <script>
+        /* ===== TAREFA 3: SISTEMA DE USUÁRIO COM SENHA =====
+         * 
+         * DESAFIO: Criar um usuário que valida senha
+         * 
+         * Conceitos:
+         * ✅ Propriedades privadas (#email, #senha)
+         * ✅ GET para leitura (email pode ser visto, senha não!)
+         * ✅ SET com validação (apenas quem sabe a senha pode mudar)
+         */
+        
+        // === CLASSE USUÁRIO ===
+        class Usuario {
+            // Propriedades privadas - ninguém acessa de fora
+            #email = "";
+            #senha = 1234;
+
+            constructor(emailNew, senhaNew) {
+                this.#email = emailNew;
+                this.#senha = senhaNew;
+            }
+
+            // GET do email: você PODE ver o email
+            get email() {
+                return this.#email;
+            }
+
+            // NOTA: NÃO tem GET para senha!
+            // Isso significa: você NÃO CONSEGUE ver a senha
+            // console.log(usuario.senha) → undefined
+            
+            // SET da senha: validação ultra-rigorosa
+            set senha (palpite) {
+                // VALIDAÇÃO 1: É um número?
+                // VALIDAÇÃO 2: É EXATAMENTE igual a 1234?
+                if (typeof palpite === "number" && palpite == 1234) {
+                    this.#senha = palpite;
+                    console.log(`✅ Senha correta! Parabéns!`);
+                    return true;
+                } else {
+                    console.error("❌ Senha incorreta...");
+                    return false;
+                }
+            }
+        }
+
+        // === TESTANDO ===
+        const tentativa = new Usuario("exemplo@example.invalid", 1234);
+        
+        // Tentativa 1: Pode ver o email?
+        console.log("Email:", tentativa.email); // ✅ exemplo@example.invalid
+        
+        // Tentativa 2: Pode ver a senha?
+        console.log("Senha:", tentativa.senha); // ❌ undefined (não existe GET)
+        
+        // Tentativa 3: Senha errada
+        tentativa.senha = 9999;
+        // Resultado: "Senha incorreta..."
+        
+        // Tentativa 4: Senha correta
+        tentativa.senha = 1234;
+        // Resultado: "Senha correta! Parabéns!"
+        
+        // === POR QUÊ ISSO É IMPORTANTE? ===
+        // Se tivéssemos um GET para senha:
+        // Usuario.senha retornaria 1234
+        // Qualquer um poderia copiar a senha!
+        // 
+        // Com a estratégia correta:
+        // - Email é público (GET existe)
+        // - Senha é privada (GET não existe)
+        // - Senha só pode ser "testada" (SET existe com validação)
+    </script>
+</head>
+<body>
+    <h1>📖 Tarefa 3: Sistema de Usuário</h1>
+    <p><strong>Objetivo:</strong> Proteger a senha com encapsulamento</p>
+    <p>Abra o Console (F12) para testar</p>
+    <p><strong>Lição:</strong> Nem tudo precisa de GET! Deixe as informações sensíveis privadas!</p>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 2 - Controle de Estoque</title>
+    <script>
+        /* ===== TAREFA 2: CONTROLE DE ESTOQUE =====
+         * 
+         * DESAFIO: Um estoque que só aceita números POSITIVOS
+         * 
+         * Validações:
+         * ✅ typeof valor === "number"  (é número?)
+         * ✅ valor >= 0  (é positivo ou zero?)
+         */
+        
+        // === CLASSE ESTOQUE ===
+        class ControleDeEstoque {
+            // Propriedade privada: ninguém mexe direto
+            #quantidade = 0;
+
+            constructor(quantidadeInicial = 0) {
+                // O SET já valida na criação
+                this.quantidade = quantidadeInicial;
+            }
+
+            // GET: permite LER a quantidade
+            get quantidade() {
+                return this.#quantidade;
+            }
+
+            // SET: valida DOIS critérios
+            set quantidade(valor) {
+                // VALIDAÇÃO 1: É um número?
+                // VALIDAÇÃO 2: É positivo ou zero?
+                if (typeof valor === "number" && valor >= 0) {
+                    this.#quantidade = valor;
+                    console.log(`✅ Sua loja possui ${valor} produtos.`);
+                } else {
+                    // Se falhar qualquer validação, bloqueia
+                    console.error("❌ Valor inválido inserido.");
+                }
+            }
+        }
+
+        // === TESTANDO ===
+        const estoque = new ControleDeEstoque(22);
+        // Resultado: "Sua loja possui 22 produtos."
+        
+        // Tentativa 1: Número negativo (vai falhar)
+        estoque.quantidade = -5;
+        // Resultado: "Valor inválido inserido."
+        
+        // Tentativa 2: Número positivo (vai funcionar)
+        estoque.quantidade = 30;
+        // Resultado: "Sua loja possui 30 produtos."
+        
+        // === MAIS EXEMPLOS ===
+        // estoque.quantidade = "cinquenta";  // ❌ Texto não é número
+        // estoque.quantidade = 0;            // ✅ Zero é válido
+        // estoque.quantidade = 100.5;        // ✅ Decimais também funcionam
+    </script>
+</head>
+<body>
+    <h1>📖 Tarefa 2: Controle de Estoque</h1>
+    <p><strong>Objetivo:</strong> Criar um estoque que valida quantidade</p>
+    <p>Abra o Console (F12) para ver as validações</p>
+    <p><strong>Lição:</strong> Multiplicar validações protege ainda mais!</p>
+</body>
+</html>

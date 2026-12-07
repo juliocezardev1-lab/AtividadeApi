@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 4 - Perfil Digital</title>
+    <script>
+        /* ===== TAREFA 4: VALIDAÇÃO DE FORMATO =====
+         * 
+         * DESAFIO: Nome deve ser TODO em MAIÚSCULAS
+         * 
+         * Novos conceitos:
+         * ✅ String.toUpperCase() = converte para maiúsculas
+         * ✅ typeof !== "string" = validar tipo
+         * ✅ Validação de formato (não só tipo)
+         */
+        
+        // === CLASSE PERFIL DIGITAL ===
+        class PerfilDigital {
+            // Propriedade privada
+            #nomeCompleto = "";
+
+            constructor(nome) {
+                // Usa o SET para validar na criação
+                this.nomeCompleto = nome;
+            }
+
+            // GET: permite LER o nome
+            get nomeCompleto() {
+                return this.#nomeCompleto;
+            }
+
+            // SET: valida DOIS critérios
+            set nomeCompleto (nome1) {
+                // VALIDAÇÃO 1: É um texto mesmo?
+                if (typeof nome1 !== "string") {
+                    console.error(`❌ O valor deve ser um texto`);
+                    return; // STOP!
+                }
+                
+                // VALIDAÇÃO 2: Está em MAIÚSCULAS?
+                // nome1.toUpperCase() = "OLÁS MUNDO"
+                // Se são iguais = tudo está em maiúsculas
+                if (nome1 === nome1.toUpperCase()){
+                    // ✅ Aceitou!
+                    this.#nomeCompleto = nome1;
+                    console.log(`✅ Perfil criado: ${nome1} em MAIÚSCULAS`);
+                }
+                else{
+                    // ❌ Recusou
+                    console.error("❌ Nome não está em letras maiúsculas");
+                }
+            }
+        }
+
+        // === TESTANDO ===
+        const verificar = new PerfilDigital("JOAO SILVA");
+        // Resultado: "Perfil criado: JOAO SILVA em MAIÚSCULAS"
+        
+        // Tentativa 1: Minúsculas (vai falhar)
+        verificar.nomeCompleto = "maria santos";
+        // Resultado: "Nome não está em letras maiúsculas"
+        
+        // Tentativa 2: Misto (vai falhar)
+        verificar.nomeCompleto = "Pedro Costa";
+        // Resultado: "Nome não está em letras maiúsculas"
+        
+        // Tentativa 3: Correto
+        verificar.nomeCompleto = "ANA CLARA";
+        // Resultado: "Perfil criado: ANA CLARA em MAIÚSCULAS"
+        
+        // === MÉTODO STRING IMPORTANTE ===
+        // toUpperCase() = converte para maiúsculas
+        // exemplo: "ola".toUpperCase() = "OLA"
+    </script>
+</head>
+<body>
+    <h1>📖 Tarefa 4: Perfil Digital</h1>
+    <p><strong>Objetivo:</strong> Validar que o nome está em MAIÚSCULAS</p>
+    <p>Abra o Console (F12) para testar</p>
+    <p><strong>Lição:</strong> Você pode validar não só o TIPO, mas também o FORMATO dos dados!</p>
+</body>
+</html>

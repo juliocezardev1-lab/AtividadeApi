@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construindo nosso primeiro objeto</title>
+    <script>
+        /* ===== LIÇÃO 1: CRIANDO UM OBJETO LITERAL =====
+         * 
+         * Um OBJETO é como uma "caixa" que guarda informações relacionadas.
+         * Imagine um carro real: ele tem cor, modelo, ano... tudo junto!
+         * 
+         * Sintaxe:
+         * const nome_do_objeto = {
+         *     propriedade1: valor1,
+         *     propriedade2: valor2,
+         *     metodo(){
+         *         // código que o objeto pode fazer
+         *     }
+         * }
+         */
+
+        const carro = {
+            // === PROPRIEDADES (características do objeto) ===
+            cor: "rosa",      // "rosa" é um TEXT (string)
+            modelo: "Fusca",  // "Fusca" é um TEXT (string)
+            ano: "1980",      // "1980" é um TEXT (string)
+
+            // === MÉTODO (ação que o objeto pode fazer) ===
+            // Um método é uma função DENTRO do objeto
+            ligar() {
+                // console.log() mostra uma mensagem no console (F12 do navegador)
+                console.log("O carro ligou!!");
+            }
+        }
+
+        // Para usar a função: carro.ligar()
+        // Descomente a linha abaixo para ver funcionando:
+        // carro.ligar();
+    </script>
+</head>
+
+<body>
+    <h1>📖 Lição 1: Objetos em JavaScript</h1>
+    <p><strong>Abra o Console (F12) para ver o resultado!</strong></p>
+    <p>Pressione F12 → Aba "Console" → Digite: carro.ligar()</p>
+</body>
+
+</html>

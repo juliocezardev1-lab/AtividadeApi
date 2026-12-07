@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Estoque & Caixa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <nav class="area-nav">
+            <button class="nav-btn active" data-tab="bar">Bar</button>
+            <button class="nav-btn" data-tab="loja">Loja Geral</button>
+            <button class="nav-btn" data-tab="acougue">Açougue</button>
+            <button class="nav-btn" data-tab="construcao">Construção</button>
+        </nav>
+
+        <main class="product-area">
+
+            <section id="bar" class="tab-content active">
+                <h2>Bar</h2>
+
+                <div class="search-container">
+                    <input type="text" class="product-search-input" data-area="bar" placeholder="Pesquisar bebidas e petiscos...">
+                </div>
+
+                <div class="ficha-buttons-container">
+                    <button class="ficha-btn" id="add-ficha-1">Adicionar 1 Ficha (R$ 3,00)</button>
+                    <button class="ficha-btn" id="add-ficha-3">Adicionar 3 Fichas (R$ 9,00)</button>
+                </div>
+                
+                <h3>Bebidas</h3>
+                <div class="product-grid" id="bar-bebidas-grid">
+                    </div>
+                <h3>Petiscos</h3>
+                <div class="product-grid" id="bar-petiscos-grid">
+                    </div>
+            </section>
+
+            <section id="loja" class="tab-content">
+                <h2>Loja Geral</h2>
+
+                <div class="search-container">
+                    <input type="text" class="product-search-input" data-area="loja" placeholder="Pesquisar itens de mercearia...">
+                </div>
+
+                <h3>Mercearia</h3>
+                <div class="product-grid" id="loja-mercearia-grid">
+                    </div>
+            </section>
+
+            <section id="acougue" class="tab-content">
+                <h2>Açougue</h2>
+
+                <div class="search-container">
+                    <input type="text" class="product-search-input" data-area="acougue" placeholder="Pesquisar cortes de carne...">
+                </div>
+
+                <h3>Carnes Bovinas</h3>
+                <div class="product-grid" id="acougue-bovinos-grid">
+                    </div>
+            </section>
+            
+            <section id="construcao" class="tab-content">
+                <h2>Materiais de Construção</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="product-search-input" data-area="construcao" placeholder="Pesquisar cimento, tijolo, ferramentas...">
+                </div>
+
+                <h3>Cimentos e Massas</h3>
+                <div class="product-grid" id="construcao-cimento-grid">
+                    </div>
+                <h3>Ferramentas</h3>
+                <div class="product-grid" id="construcao-ferramenta-grid">
+                    </div>
+            </section>
+
+        </main>
+
+        <aside class="cart-area">
+            <h2>Caixa</h2>
+            <ul id="cart-items">
+                <li class="cart-empty">Carrinho vazio.</li>
+            </ul>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <strong>Total:</strong>
+                    <span id="cart-total-price">R$ 0,00</span>
+                </div>
+                <button id="checkout-btn" class="checkout-button">Finalizar</button>
+            </div>
+        </aside>
+
+    </div>
+
+    <div id="payment-overlay" class="payment-overlay">
+        <div class="payment-modal">
+            <h3>Total da Compra</h3>
+            <h1 id="payment-total">R$ 0,00</h1>
+            
+            <hr class="modal-divider">
+
+            <div class="store-account-section">
+                <label for="customer-name-input">Nome do Cliente (para armazenar):</label>
+                <input type="text" id="customer-name-input" placeholder="Digite o nome aqui...">
+                <button id="store-account-btn">Armazenar Conta</button>
+            </div>
+
+            <hr class="modal-divider">
+            
+            <p>Ou finalize o pagamento imediato:</p>
+            <button id="exit-payment-btn-cash">Sair (Pagamento Imediato)</button>
+        </div>
+    </div>
+
+
+    <template id="product-card-template">
+        <div class="product-card">
+            <h4 class="product-name">Nome do Produto</h4>
+            <p class="product-price">R$ 0,00</p>
+            <div class="product-stock">
+                </div>
+            <button class="add-to-cart-btn">Adicionar</button>
+        </div>
+    </template>
+    
+    <template id="weight-modal-template">
+        <div class="payment-overlay" id="weight-modal-overlay">
+            <div class="payment-modal">
+                <h3 id="weight-modal-title">Pesando Produto</h3>
+                <p>Preço por quilo: <strong id="weight-modal-price-per-kg">R$ 0,00</strong></p>
+                
+                <hr class="modal-divider">
+
+                <label for="weight-input">Digite o peso (kg):</label>
+                <input type="number" id="weight-input" placeholder="Ex: 1.500" step="0.01" min="0.01" value="1.00">
+                
+                <h1 id="weight-modal-total">R$ 0,00</h1>
+
+                <button id="confirm-weight-btn" class="checkout-button">Confirmar Pesagem</button>
+                <button id="cancel-weight-btn" class="checkout-button danger" style="margin-top: 10px;">Cancelar</button>
+            </div>
+        </div>
+    </template>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

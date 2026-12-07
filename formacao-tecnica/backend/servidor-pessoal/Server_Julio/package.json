@@ -1,0 +1,17 @@
+{
+  "name": "server-julio",
+  "version": "1.0.0",
+  "description": "Servidor pessoal sobre Julio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "watch": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

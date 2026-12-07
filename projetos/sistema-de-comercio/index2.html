@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Contas</title>
+    <!-- Carrega o MESMO CSS do index.html -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Header simples para a página de contas -->
+    <nav class="area-nav">
+        <h1 class="page-title">Contas Armazenadas</h1>
+    </nav>
+
+    <!-- Grid principal para os cards de cliente -->
+    <main class="customer-accounts-container" id="customer-accounts-grid">
+        <!-- O JavaScript vai preencher os cards dos clientes aqui -->
+        <!-- Exemplo:
+        <div class="customer-card">
+            <h3>Nome do Cliente</h3>
+            <span>Total: R$ 120,50</span>
+        </div>
+        -->
+    </main>
+
+    <!-- Modal para ver os detalhes da conta e adicionar mais itens -->
+    <div id="account-detail-modal" class="payment-overlay">
+        <div class="account-modal-content">
+            <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            
+            <!-- Detalhes da Conta -->
+            <div class="account-details">
+                <h2 id="modal-customer-name">Nome do Cliente</h2>
+                <h3>Itens na Conta:</h3>
+                <ul id="modal-item-list">
+                    <!-- O JS preenche os itens aqui -->
+                </ul>
+                <div class="cart-total modal-total">
+                    <strong>Total:</strong>
+                    <span id="modal-total-price">R$ 0,00</span>
+                </div>
+                <button id="close-account-btn" class="checkout-button danger">Fechar Conta (Receber)</button>
+            </div>
+
+            <!-- Área para Adicionar Novos Itens -->
+            <div class="modal-add-products">
+                <h3>Adicionar Mais Itens:</h3>
+                <!-- 
+                  O grid de 2 colunas que você pediu.
+                  O JS vai preencher com os produtos. 
+                -->
+                <div class="product-grid-2-col" id="modal-product-grid">
+                    <!-- O JS preenche os produtos do MOCK_PRODUCTS aqui -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ====================================================== -->
+    <!--  TEMPLATE DO CARD DE PRODUTO (NÃO MEXA AQUI!)          -->
+    <!-- ====================================================== -->
+    <!-- 
+      Usamos o MESMO template da outra página para poder
+      reutilizar o código e popular a grade "Adicionar Itens".
+    -->
+    <template id="product-card-template">
+        <div class="product-card">
+            <h4 class="product-name">Nome do Produto</h4>
+            <p class="product-price">R$ 0,00</p>
+            <div class="product-stock">
+                <!-- O JavaScript preenche o estoque aqui -->
+            </div>
+            <button class="add-to-cart-btn">Adicionar</button>
+        </div>
+    </template>
+
+    <!-- Carrega o MESMO SCRIPT do index.html -->
+    <script src="script.js"></script>
+</body>
+</html>

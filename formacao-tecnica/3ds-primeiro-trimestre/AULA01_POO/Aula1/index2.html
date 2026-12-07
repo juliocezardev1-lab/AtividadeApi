@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classe e Objeto</title>
+    <script>
+        /* ===== LIÇÃO 2: CLASSE vs OBJETO =====
+         * 
+         * CLASSE = Um MOLDE (como uma forma de bolo)
+         * OBJETO = O resultado (o bolo pronto)
+         * 
+         * A classe define COMO criar um objeto.
+         * Depois você cria VÁRIOS objetos a partir dessa classe.
+         */
+
+        // === CRIANDO UMA CLASSE ===
+        class Carro {
+            // O constructor é OBRIGATÓRIO! Ele é executado quando você cria um novo objeto
+            // Os parâmetros (cor, modelo, ano) são os dados que você quer guardar
+            constructor(cor, modelo, ano) {
+                // this = "este objeto" que está sendo criado
+                // this.ano recebe o valor de "ano"
+                this.ano = ano;
+                this.modelo = modelo;
+                this.cor = cor;
+            }
+
+            // === MÉTODO (função que o objeto pode fazer) ===
+            ligar() {
+                // Template string: ${} permite colocar variáveis dentro do texto
+                console.log(`${this.modelo} ligado!`);
+                // Exemplo resultado: "fusca ligado!"
+            }
+        }
+
+        // === CRIANDO UM OBJETO A PARTIR DA CLASSE ===
+        // new = palavra que cria um novo objeto
+        // Os valores entre () correspondem aos parâmetros do constructor
+        const fusca = new Carro("azul", "fusca", 1970);
+
+        // Agora "fusca" tem todas as propriedades e métodos de Carro
+        // Descomente para testar:
+        // fusca.ligar();
+        // console.log(fusca.cor);    // azul
+        // console.log(fusca.modelo); // fusca
+        // console.log(fusca.ano);    // 1970
+    </script>
+</head>
+
+<body>
+    <h1>📖 Lição 2: Entendendo Classes e Objetos</h1>
+    <p><strong>Abra o Console (F12) para ver o resultado!</strong></p>
+    <p>Pressione F12 → Aba "Console" → Digite: fusca.ligar()</p>
+    <p>Ou: console.log(fusca)</p>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método com parâmetros</title>
+    <script>
+        /* ===== LIÇÃO 5: MÉTODO COM PARÂMETROS =====
+         * 
+         * Um método é uma função DENTRO da classe.
+         * Os parâmetros são dados que você passa para o método.
+         * 
+         * Exemplo:
+         * somar(a, b) → "a" e "b" são parâmetros
+         * return a + b → retorna o resultado
+         */
+
+        class Calculadora {
+            // === MÉTODO COM PARÂMETROS ===
+            // "a" e "b" são os parâmetros (números que você quer somar)
+            somar(a, b) {
+                // return = devolver um valor para quem chamou o método
+                return a + b;
+                // Exemplo: somar(2, 3) retorna 5
+            }
+        }
+
+        // === CRIANDO UM OBJETO DA CLASSE ===
+        const calc = new Calculadora();
+
+        // === CHAMANDO O MÉTODO COM VALORES ===
+        // calc.somar(2, 3) → a=2, b=3 → resultado=5
+        console.log(calc.somar(2, 3)); // Resultado: 5
+        console.log(calc.somar(10, 20)); // Resultado: 30
+        console.log(calc.somar(100, 999)); // Resultado: 1099
+
+        /* ===== O QUE VOCÊ APRENDEU =====
+         * 
+         * ✅ Objetos guardam dados
+         * ✅ Métodos são funções dentro de objetos
+         * ✅ Parâmetros são dados que você passa para o método
+         * ✅ Return devolve um resultado para quem chamou
+         */
+    </script>
+</head>
+
+<body>
+    <h1>📖 Lição 5: Método com Parâmetros</h1>
+    <p><strong>Abra o Console (F12) para ver o resultado!</strong></p>
+    <p>Você verá 3 somas diferentes sendo calculadas</p>
+</body>
+
+</html>

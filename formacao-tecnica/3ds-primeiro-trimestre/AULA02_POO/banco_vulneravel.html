@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Bancário - VULNERÁVEL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 30px;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d9534f;
+            margin-top: 0;
+        }
+
+        .saldo-box {
+            background: #fff5f5;
+            border: 2px dashed #d9534f;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .valor {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            display: block;
+        }
+
+        .btn-hack {
+            background: #d9534f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-hack:hover {
+            background: #c9302c;
+        }
+
+        .log {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Banco Inseguro</h1>
+        <p>Cliente: <strong id="nomeTela">João Silva</strong></p>
+
+        <div class="saldo-box">
+            <span>Saldo Atual:</span>
+            <span class="valor" id="saldoTela">R$ 100.00</span>
+        </div>
+
+        <button class="btn-hack" onclick="sincronizar()">Sincronizar com o Objeto</button>
+
+        <p class="log">Altere o saldo no console e clique em Sincronizar.</p>
+    </div>
+
+    <script>
+        /* ===== LIÇÃO 1: O PROBLEMA DE SEGURANÇA =====
+         * 
+         * Este é um BANCO SEM PROTEÇÃO!
+         * Qualquer pessoa pode mexer no dinheiro pelo console
+         * 
+         * Por quê? Porque a propriedade "saldo" está PÚBLICA
+         * Público = QUALQUER UM acessa e muda
+         * 
+         * Isso é MUITO PERIGOSO! 🚨
+         */
+
+        // === CLASSE SEM PROTEÇÃO ===
+        class ContaBancaria {
+            constructor(cliente, saldoInicial) {
+                this.cliente = cliente;
+                // ⚠️ PROBLEMA: "this.saldo" é PÚBLICO
+                // Qualquer um pode fazer:
+                // contaJoao.saldo = 999999;  ← FÁCIL DEMAIS!
+                this.saldo = saldoInicial; // Porta aberta para hacker!
+            }
+        }
+
+        // Criamos o objeto na memória
+        const contaJoao = new ContaBancaria("João Silva", 100.00);
+
+        // FUNÇÃO QUE ATUALIZA A TELA
+        function sincronizar() {
+            // Pegamos o elemento da tela
+            const elementoSaldo = document.getElementById('saldoTela');
+
+            // Atualizamos o texto da tela com o valor DENTRO do objeto
+            elementoSaldo.innerText = "R$ " + contaJoao.saldo;
+
+            console.log("DOM atualizado! O valor no objeto agora é: " + contaJoao.saldo);
+        }
+
+        // Instruções para testar a vulnerabilidade
+        console.log("=== 🚨 TESTE DE VULNERABILIDADE 🚨 ===");
+        console.log("Este banco NÃO tem proteção!");
+        console.log("");
+        console.log("TENTE HACKEAR:");
+        console.log("1. Digite no console: contaJoao.saldo = 1000000");
+        console.log("2. Clique no botão VERMELHO para sincronizar");
+        console.log("3. Veja a mágica acontecer! 💰");
+        console.log("");
+        console.log("QUALQUER NÚMERO FUNCIONA:");
+        console.log("- contaJoao.saldo = -999");
+        console.log("- contaJoao.saldo = 'HACKEADO'");
+        console.log("- contaJoao.saldo = true");
+    </script>
+</body>
+
+</html>

@@ -1,9 +1,42 @@
-# Dependências e dados locais
+# Dependências e caches
 node_modules/
+.npm/
+.gradle/
+.cache/
+__pycache__/
+.venv/
+venv/
+
+# Configurações e dados locais
 .env
 .env.*
 !.env.example
+local.properties
 *.db
 *.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.log
 *.p12
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Compilação
 build/
+dist/
+out/
+bin/
+obj/
+*.o
+*.obj
+*.exe
+*.class
+
+# Editor e sistema operacional
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

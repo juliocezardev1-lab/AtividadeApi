@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-07",
+  "strategy": "snapshots-sanitizados; historicos-nos-repositorios-originais",
+  "excluded_repository": "TechTake",
+  "repositories": [
+    {
+      "source": "juliocezardev1-lab/3DS-1-TRI",
+      "destination": "formacao-tecnica/3ds-primeiro-trimestre",
+      "source_visibility": "private",
+      "source_commit": "e0bc7494c1b28997f85805895ab04ffc335d385f",
+      "file_count": 80,
+      "omissions": [
+        {
+          "path": "BACK_FASE3/EXPRESS_10/database.db",
+          "reason": "base-local; recriar-pelo-codigo-ou-schema"
+        },
+        {
+          "path": "BACK_FASE3/EXPRESS_10_ATV/database.db",
+          "reason": "base-local; recriar-pelo-codigo-ou-schema"
+        }
+      ],
+      "empty": false,
+      "omission_groups": [
+        {
+          "reason": "dependencia-ou-arquivo-local",
+          "count": 3
+        }
+      ],
+      "published_file_count": 93
+    },
+    {
+      "source": "juliocezardev1-lab/AT1_B2_T1_JULIO",
+      "destination": "formacao-tecnica/backend/servidor-pessoal",
+      "source_visibility": "public",
+      "source_commit": "ceaa5f26ffacb71581f4ab680fd13fd99efff4d7",
+      "file_count": 12,
+      "omissions": [],
+      "empty": false,
+      "omission_groups": [],
+      "published_file_count": 13
+    },
+    {
+      "source": "juliocezardev1-lab/AtividadeApi",
+      "destination": "formacao-tecnica/backend/atividade-api",
+      "source_visibility": "public",
+      "source_commit": null,
+      "file_count": 0,
+      "omissions": [],
+      "empty": true,
+      "omission_groups": [],
+      "published_file_count": 1
+    },
+    {
+      "source": "juliocezardev1-lab/AT_EXPR10_JULIO",
+      "destination": "formacao-tecnica/backend/tarefas-express-sqlite",
+      "source_visibility": "private",
+      "source_commit": "c6435bc42a8f93b34a7ee93a29237a612ee1665e",
+      "file_count": 2,
+      "omissions": [],
+      "empty": false,
+      "omission_groups": [],
+      "published_file_count": 3
+    },
+    {
+      "source": "juliocezardev1-lab/Aulas-de-JS",
+      "destination": "formacao-tecnica/javascript/aulas",
+      "source_visibility": "public",
+      "source_commit": "0b13a7088af27012c70d79810562b6ffeb378efb",
+      "file_count": 93,
+      "omissions": [
+        {
+          "path": "AULA_16_JS_Julio_João.zip",
+          "reason": "zip-duplicado-do-codigo-extraido"
+        }
+      ],
+      "empty": false,
+      "omission_groups": [],
+      "published_file_count": 94
+    },
+    {
+      "source": "juliocezardev1-lab/BACK_FASE4",
+      "destination": "formacao-tecnica/backend/cadastro-produtos-versoes",
+      "source_visibility": "public",
+      "source_commit": "761ba7dd65a837cf8fde94a9256dc36b1172e511",
+      "file_count": 50,
+      "omissions": [
+        {
+          "path": "CADASTRO_PRODUTOS_V3/BACKEND/.env",
+          "reason": "configuracao-privada"
+        },
+        {
+          "path": "CADASTRO_PRODUTOS_V3/BACKEND/DATA/estoque.db",
+          "reason": "base-local; recriar-pelo-codigo-ou-schema"
+        },
+        {
+          "path": "CADASTRO_PRODUTOS_V3/DATA/database.db",
+          "reason": "base-local; recriar-pelo-codigo-ou-schema"
+        },
+        {
+          "path": "CADASTRO_PRODUTOS_V4_VERCEL_GITHUB_CORRIGIDO.zip",
+          "reason": "zip-duplicado-do-codigo-extraido"
+        }
+      ],
+      "empty": false,
+      "omission_groups": [
+        {
+          "reason": "dependencia-ou-arquivo-local",
+          "count": 2478
+        }
+      ],
+      "published_file_count": 53
+    },
+    {
+      "source": "juliocezardev1-lab/DESAFIO-1-TRIM2-SUPER_EXPRESS10",
+      "destination": "formacao-tecnica/backend/desafio-express",
+      "source_visibility": "public",
+      "source_commit": "208b01026a28be0616889b9a6fc562031c71660e",
+      "file_count": 3,
+      "omissions": [
+        {
+          "path": "DESAFIO-1-TRIM2-SUPER_EXPRESS10/database.db",
+          "reason": "base-local; recriar-pelo-codigo-ou-schema"
+        }
+      ],
+      "empty": false,
+      "omission_groups": [],
+      "published_file_count": 4
+    },
+    {
+      "source": "juliocezardev1-lab/Exercicios-c--",
+      "destination": "formacao-tecnica/cpp/exercicios",
+      "source_visibility": "public",
+      "source_commit": "e57c9894fe2083e728661adba6c720bc18644a6c",
+      "file_count": 22,
+      "omissions": [],
+      "empty": false,
+      "omission_groups": [
+        {
+          "reason": "dependencia-ou-arquivo-local",
+          "count": 51
+        }
+      ],
+      "published_file_count": 23
+    },
+    {
+      "source": "juliocezardev1-lab/Programa-oOrientadaADejetos",
+      "destination": "projetos/passe-escolar",
+      "source_visibility": "public",
+      "source_commit": "867052680fb7b5d6464198a023a9fe7f222d25f8",
+      "file_count": 47,
+      "omissions": [
+        {
+          "path": "android/assinatura-teste/passe-debug.p12",
+          "reason": "compilado-ou-chave-local"
+        },
+        {
+          "path": "android/Instalar/PasseEscolar_Android_Teste.apk",
+          "reason": "compilado; gerar-localmente-a-partir-do-codigo"
+        },
+        {
+          "path": "android/Servidor/lib/passe-servidor.jar",
+          "reason": "compilado; gerar-localmente-a-partir-do-codigo"
+        },
+        {
+          "path": "android/Servidor/lib/json-20240303.jar",
+          "reason": "dependencia-do-servidor; resolvida-pelo-gradle"
+        }
+      ],
+      "empty": false,
+      "omission_groups": [],
+      "published_file_count": 48
+    },
+    {
+      "source": "juliocezardev1-lab/Sistema-De-Comercio",
+      "destination": "projetos/sistema-de-comercio",
+      "source_visibility": "public",
+      "source_commit": "cb85943d127646775c85d8e6bd7901551637ebc5",
+      "file_count": 4,
+      "omissions": [],
+      "empty": false,
+      "omission_groups": [],
+      "published_file_count": 5
+    },
+    {
+      "source": "juliocezardev1-lab/Torre3",
+      "destination": "projetos/torre-led-esp32",
+      "source_visibility": "public",
+      "source_commit": "65e60fe787bf5049997e2c0e733e5ab09a357534",
+      "file_count": 43,
+      "omissions": [
+        {
+          "path": "MANUTENCAO_HELPER.ps1",
+          "reason": "dado-ou-script-operacional; omitido-da-copia-publica"
+        },
+        {
+          "path": "URL_CELULAR.txt",
+          "reason": "dado-ou-script-operacional; omitido-da-copia-publica"
+        },
+        {
+          "path": "server.cjs",
+          "reason": "dado-ou-script-operacional; omitido-da-copia-publica"
+        },
+        {
+          "path": ".devcontainer/",
+          "reason": "dado-ou-script-operacional; omitido-da-copia-publica"
+        }
+      ],
+      "empty": false,
+      "omission_groups": [
+        {
+          "reason": "dependencia-ou-arquivo-local",
+          "count": 1
+        }
+      ],
+      "external_media": [
+        {
+          "path": "Audio/Audio.mp3",
+          "url": "https://raw.githubusercontent.com/juliocezardev1-lab/Torre3/65e60fe787bf5049997e2c0e733e5ab09a357534/Audio/Audio.mp3"
+        },
+        {
+          "path": "imagens/favcon.png",
+          "url": "https://raw.githubusercontent.com/juliocezardev1-lab/Torre3/65e60fe787bf5049997e2c0e733e5ab09a357534/imagens/favcon.png"
+        },
+        {
+          "path": "public/Octocat.png",
+          "url": "https://raw.githubusercontent.com/juliocezardev1-lab/Torre3/65e60fe787bf5049997e2c0e733e5ab09a357534/public/Octocat.png"
+        }
+      ],
+      "published_file_count": 34
+    },
+    {
+      "source": "juliocezardev1-lab/Vercel",
+      "destination": "projetos/cadastro-de-produtos",
+      "source_visibility": "public",
+      "source_commit": "23b48e4b004e070837a7304a3296362db90963c2",
+      "file_count": 31,
+      "omissions": [],
+      "empty": false,
+      "omission_groups": [],
+      "published_file_count": 32
+    }
+  ]
+}
