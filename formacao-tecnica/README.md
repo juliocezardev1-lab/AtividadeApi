@@ -1,6 +1,6 @@
 # Formação técnica em Desenvolvimento de Sistemas
 
-Exercícios e entregas anteriores à faculdade. Os nomes internos dos arquivos foram mantidos para preservar as referências das atividades.
+Exercícios e entregas anteriores à faculdade. As pastas de aulas e exercícios seguem uma sequência numerada; os arquivos internos das atividades foram preservados.
 
 | Área | Conteúdo |
 | --- | --- |
