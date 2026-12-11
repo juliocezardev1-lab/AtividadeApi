@@ -39,6 +39,10 @@ Abra http://127.0.0.1:3000. O sistema cria uma base local com dados fictícios. 
 
 Para avaliar a interface comercial, abra [index.html](projetos/sistema-de-comercio/index.html) no navegador. O cadastro com PostgreSQL e o app Android têm requisitos próprios, descritos em suas pastas.
 
+## Qualidade e verificações
+
+Na consolidação de 07/12/2026, foram aprovados 16 testes automatizados (10 no Passe Escolar e 6 no Cadastro de Produtos), além do build da Torre LED. Consulte os [resultados e limitações das verificações](docs/verificacao.md).
+
 ## Evolução e organização
 
 Os 12 repositórios anteriores foram representados por pastas, incluindo o registro de um repositório que estava vazio. A importação usa cópias revisadas da branch principal; o histórico anterior permanece nos repositórios de origem. Dependências instaladas, configurações privadas, bases locais e arquivos de compilação foram retirados da cópia pública. Veja o [mapa completo](docs/migracao.md).
